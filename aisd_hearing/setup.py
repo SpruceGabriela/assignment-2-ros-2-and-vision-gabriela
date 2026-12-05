@@ -13,10 +13,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='aisd',
+    maintainer='Gabriela Pinheiro',
     maintainer_email='gabrielapinheiro129@gmail.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='AISD Hearing: A ROS 2 package for handling audio input and output',
+    license='no license',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
+        'recording_publisher = aisd_hearing.recording_publisher:main',
+        'words_publisher = aisd_hearing.words_publisher:main',
+        'speak_client = aisd_hearing.speak_client:main',
         ],
     },
 )
