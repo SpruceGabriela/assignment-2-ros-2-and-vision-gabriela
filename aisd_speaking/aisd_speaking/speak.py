@@ -32,7 +32,7 @@ class SpeakService(Node):
             gTTS(text=request.words, lang='en').write_to_fp(f)
             # go back to the start of the file so it can be read from the beginning
             f.seek(0)
-            # decode the mp3 into an AudioSegment (raw audio that can be played)
+            # decode the audio file into an AudioSegment (raw audio that can be played)
             song = AudioSegment.from_file(f, format="mp3")
             # play the audio on the speakers (blocks until it finishes)
             play(song)
