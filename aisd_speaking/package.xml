@@ -3,14 +3,18 @@
 <package format="3">
   <name>aisd_speaking</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="gabrielapinheiro129@gmail.com">aisd</maintainer>
-  <license>TODO: License declaration</license>
+  <description>AISD Speaking: a ROS 2 service node that speaks text out loud using gTTS</description>
+  <maintainer email="gabrielapinheiro129@gmail.com">Gabriela Pinheiro</maintainer>
+  <license>no license</license>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>
   <test_depend>python3-pytest</test_depend>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>ffmpeg</depend>
+  <depend>aisd_msgs</depend>
 
   <export>
     <build_type>ament_python</build_type>
