@@ -70,7 +70,7 @@ ros2 run aisd_vision hands
 
 ✋ Gestures (right hand):
 
-- 👉 Index finger on the right side of the image: turn right. Left side: turn left. Middle: no rotation.
+- 👉 Index finger on the right side of the **camera image** (your left, since the camera is not mirrored): turn right. Left side of the image: turn left. Middle: no rotation.
 - 🔙 Back of the hand facing the camera: move forward. Palm facing the camera: stay still.
 
 ⚙️ Speed parameters of `move`:
