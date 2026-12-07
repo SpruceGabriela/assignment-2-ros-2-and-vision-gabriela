@@ -124,6 +124,31 @@ ros2 run aisd_speaking speak & ros2 run aisd_hearing recording_publisher & ros2 
 
 🗣️ Speak a short phrase in English and pause; the laptop answers `I heard: ...`. The first run downloads the Whisper "base" model.
 
+### 🧠 Bonus: answers with Ollama
+
+`ollama_client` (in `aisd_hearing`) subscribes to `words`, sends the text to a local [Ollama](https://ollama.com) model and calls the `speak` service with the model's answer. Words that arrive while it is still answering are ignored.
+
+```
+words_publisher ──words──▶ ollama_client ──speak (service)──▶ speak → speakers
+                               └── HTTP ──▶ Ollama (localhost:11434)
+```
+
+Setup (once):
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh   # also starts the ollama service
+ollama pull qwen2.5:0.5b
+ollama run qwen2.5:0.5b "In one sentence, what is a robot?"   # test
+```
+
+Run it instead of `speak_client` (otherwise the laptop repeats your words and also answers):
+
+```bash
+ros2 run aisd_speaking speak & ros2 run aisd_hearing recording_publisher & ros2 run aisd_hearing words_publisher & ros2 run aisd_hearing ollama_client &
+```
+
+⚙️ Parameters: `model` (default `qwen2.5:0.5b`) and `url` (default `http://localhost:11434/api/generate`), e.g. `ros2 run aisd_hearing ollama_client --ros-args -p model:=gemma3:1b`.
+
 ---
 
 ## 🛑 Stopping the nodes
